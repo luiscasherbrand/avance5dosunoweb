@@ -1,0 +1,1382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOS UNO Constructora · La casa que imaginas. La tranquilidad de construirla bien.</title>
+    <meta name="description" content="Residencias llave en mano en Zapopan, Guadalajara, Tlaquepaque y Tlajomulco. Precio cerrado, lista de incluidos y acuerdos claros por escrito.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --tinto: #7A0C1F;
+            --tinto-dark: #5A0816;
+            --tinto-light: #9E1B2F;
+            --black: #0A0A0A;
+            --charcoal: #1C1C1C;
+            --white: #FFFFFF;
+            --off-white: #F8F6F3;
+            --gray: #8C8884;
+            --line: #E8E4DF;
+            --shadow: 0 10px 40px rgba(10, 10, 10, 0.08);
+            --shadow-strong: 0 20px 60px rgba(10, 10, 10, 0.12);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 400;
+            line-height: 1.7;
+            color: var(--black);
+            background-color: var(--white);
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 500; color: var(--black); }
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; transition: all 0.3s ease; }
+        ul { list-style: none; }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+        .container > * { width: 100%; }
+        .section { padding: 100px 0; }
+        .section-alt { background-color: var(--off-white); }
+        .text-center { text-align: center; }
+
+        .eyebrow {
+            display: inline-block;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--tinto);
+            margin-bottom: 20px;
+        }
+        .eyebrow::after {
+            content: "";
+            display: inline-block;
+            width: 40px;
+            height: 1px;
+            background-color: var(--tinto);
+            margin-left: 16px;
+            vertical-align: middle;
+        }
+
+        .section-title { font-size: 2.4rem; line-height: 1.2; margin-bottom: 20px; }
+        .section-subtitle {
+            font-size: 1.05rem;
+            font-weight: 300;
+            color: var(--gray);
+            max-width: 640px;
+            margin: 0 auto 60px;
+            text-align: center;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 36px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.35s ease;
+            border: none;
+        }
+        .btn-tinto { background-color: var(--tinto); color: var(--white); }
+        .btn-tinto:hover { background-color: var(--tinto-dark); transform: translateY(-2px); }
+        .btn-outline { border: 1px solid var(--black); color: var(--black); background: transparent; }
+        .btn-outline:hover { background-color: var(--black); color: var(--white); }
+        .btn-outline-light { border: 1px solid rgba(255,255,255,0.5); color: var(--white); background: transparent; }
+        .btn-outline-light:hover { background-color: var(--white); color: var(--black); }
+
+        header {
+            background-color: var(--white);
+            border-bottom: 1px solid var(--line);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 20px 0;
+        }
+        .header-content { display: flex; justify-content: space-between; align-items: center; width: 100%; }
+
+        .logo-mark {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: 0.12em;
+            color: var(--black);
+            line-height: 1;
+            display: inline-block;
+        }
+        .logo-mark .tinto { color: var(--tinto); }
+        .logo-mark .sub {
+            display: block;
+            font-size: 0.55rem;
+            font-weight: 500;
+            letter-spacing: 0.45em;
+            margin-top: 4px;
+            color: var(--black);
+        }
+        .logo-mark .bar {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background-color: var(--tinto);
+            margin-top: 6px;
+            max-width: 160px;
+        }
+
+        nav ul { display: flex; gap: 32px; align-items: center; }
+        nav a {
+            font-size: 0.78rem;
+            font-weight: 500;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--charcoal);
+        }
+        nav a:hover { color: var(--tinto); }
+        nav a.btn { padding: 12px 24px; color: var(--white); }
+        nav a.btn:hover { color: var(--white); }
+        .mobile-menu-btn { display: none; background: none; border: none; font-size: 1.4rem; cursor: pointer; color: var(--black); }
+
+        .hero {
+            background: linear-gradient(rgba(10,10,10,0.75), rgba(10,10,10,0.85)),
+                        url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80') center/cover;
+            color: var(--white);
+            padding: 160px 0;
+            text-align: center;
+        }
+        .hero .container { align-items: center; justify-content: center; }
+        .hero .eyebrow { color: var(--tinto-light); }
+        .hero .eyebrow::after { background-color: var(--tinto-light); }
+        .hero h1 {
+            font-size: 3.6rem;
+            font-weight: 400;
+            line-height: 1.15;
+            color: var(--white);
+            max-width: 850px;
+            margin: 0 auto 28px;
+        }
+        .hero h1 em { font-style: italic; color: var(--tinto-light); }
+        .hero p {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: rgba(255,255,255,0.85);
+            max-width: 680px;
+            margin: 0 auto 48px;
+            text-align: center;
+            line-height: 1.8;
+        }
+        .hero-buttons { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; width: auto; }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 40px;
+            max-width: 980px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .testimonial-card { background: var(--white); border: 1px solid var(--line); transition: all 0.4s ease; }
+        .testimonial-card:hover { box-shadow: var(--shadow-strong); transform: translateY(-6px); }
+        .testimonial-img-wrap { overflow: hidden; height: 300px; }
+        .testimonial-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+        .testimonial-card:hover .testimonial-img { transform: scale(1.05); }
+        .testimonial-content { padding: 32px; }
+        .testimonial-location {
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--tinto);
+            margin-bottom: 12px;
+        }
+        .testimonial-content h3 { font-size: 1.6rem; margin-bottom: 16px; }
+        .testimonial-quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            color: var(--charcoal);
+            margin-bottom: 20px;
+            padding-left: 16px;
+            border-left: 2px solid var(--tinto);
+            line-height: 1.7;
+        }
+        .testimonial-author {
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--gray);
+        }
+
+        .view-more-wrap { display: flex; justify-content: center; align-items: center; margin-top: 64px; width: 100%; }
+        .btn-view-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 14px;
+            padding: 18px 42px;
+            background: var(--black);
+            color: var(--white);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-view-more::before {
+            content: "";
+            position: absolute;
+            top: 0; left: -100%;
+            width: 100%; height: 100%;
+            background: var(--tinto);
+            transition: left 0.4s ease;
+            z-index: 0;
+        }
+        .btn-view-more:hover::before { left: 0; }
+        .btn-view-more span, .btn-view-more .arrow { position: relative; z-index: 1; }
+        .btn-view-more .arrow { display: inline-block; transition: transform 0.3s ease; }
+        .btn-view-more:hover .arrow { transform: translateX(6px); }
+
+        /* PROCESO CENTRADO CON ICONOS */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            background-color: var(--line);
+            border: 1px solid var(--line);
+            max-width: 1080px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .process-step {
+            background: var(--off-white);
+            padding: 48px 32px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+        }
+        .process-step .step-icon {
+            width: 72px; height: 72px;
+            margin-bottom: 16px;
+            display: flex; align-items: center; justify-content: center;
+        }
+        .process-step .step-icon img { width: 100%; height: 100%; object-fit: contain; }
+        .process-step .num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--tinto); margin-bottom: 12px; }
+        .process-step h4 { font-size: 1.15rem; margin-bottom: 10px; }
+        .process-step p { color: var(--gray); font-size: 0.92rem; font-weight: 300; text-align: center; line-height: 1.6; }
+
+        /* ACUERDOS CLAROS - LUXURY */
+        .agreements-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 48px;
+            max-width: 1140px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .agreement-item {
+            background: var(--white);
+            border: 1px solid rgba(232, 228, 223, 0.6);
+            border-radius: 2px;
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .agreement-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 3px;
+            height: 0;
+            background: linear-gradient(180deg, var(--tinto) 0%, var(--tinto-light) 100%);
+            transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 2;
+        }
+
+        .agreement-item:hover {
+            box-shadow: 0 30px 60px rgba(122, 12, 31, 0.06), 0 10px 20px rgba(10, 10, 10, 0.03);
+            transform: translateY(-8px);
+            border-color: rgba(122, 12, 31, 0.15);
+        }
+
+        .agreement-item:hover::before {
+            height: 100%;
+        }
+
+        .agreement-image-wrap {
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, #FDFCFA 0%, #F4F1ED 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .agreement-image-wrap::after {
+            content: "";
+            position: absolute;
+            inset: 20px;
+            border: 1px solid rgba(122, 12, 31, 0.08);
+            pointer-events: none;
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .agreement-item:hover .agreement-image-wrap::after {
+            inset: 14px;
+            border-color: rgba(122, 12, 31, 0.25);
+        }
+
+        .agreement-image-wrap img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1), filter 0.6s ease;
+            filter: drop-shadow(0 15px 30px rgba(10, 10, 10, 0.08));
+        }
+
+        .agreement-item:hover .agreement-image-wrap img {
+            transform: scale(1.06);
+        }
+
+        .agreement-content {
+            padding: 40px 36px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            position: relative;
+        }
+
+        .agreement-item .number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--tinto);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .agreement-item .number::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--line) 0%, transparent 100%);
+        }
+
+        .agreement-item h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.65rem;
+            margin-bottom: 16px;
+            color: var(--black);
+            line-height: 1.25;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        .agreement-item p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            font-weight: 300;
+            line-height: 1.85;
+            text-align: left;
+            letter-spacing: 0.01em;
+        }
+
+        /* ===== SECCIÓN 06 · PRIMERA REUNIÓN (DISEÑO LUXURY INTERACTIVO) ===== */
+        .preparation-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .preparation-item {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            background: var(--white);
+            border: 1px solid rgba(232, 228, 223, 0.8);
+            border-radius: 4px;
+            overflow: hidden;
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            position: relative;
+        }
+
+        .preparation-item::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 0;
+            background: linear-gradient(180deg, var(--tinto) 0%, var(--tinto-light) 100%);
+            transition: height 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 2;
+        }
+
+        .preparation-item:hover {
+            box-shadow: 0 25px 50px rgba(122, 12, 31, 0.08), 0 10px 20px rgba(10, 10, 10, 0.02);
+            transform: translateY(-6px);
+            border-color: rgba(122, 12, 31, 0.15);
+        }
+
+        .preparation-item:hover::before {
+            height: 100%;
+        }
+
+        .preparation-visual {
+            background: linear-gradient(145deg, #FDFCFA 0%, #F4F1ED 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .preparation-visual::after {
+            content: "";
+            position: absolute;
+            inset: 16px;
+            border: 1px solid rgba(122, 12, 31, 0.08);
+            border-radius: 2px;
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .preparation-item:hover .preparation-visual::after {
+            inset: 10px;
+            border-color: rgba(122, 12, 31, 0.25);
+        }
+
+        .preparation-visual img {
+            max-width: 85%;
+            max-height: 85%;
+            object-fit: contain;
+            transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            filter: drop-shadow(0 10px 20px rgba(10, 10, 10, 0.06));
+        }
+
+        .preparation-item:hover .preparation-visual img {
+            transform: scale(1.08) rotate(1deg);
+        }
+
+        .preparation-content {
+            padding: 48px 56px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .preparation-content .bg-number {
+            position: absolute;
+            right: 24px;
+            top: 24px;
+            font-family: 'Playfair Display', serif;
+            font-size: 7rem;
+            font-weight: 600;
+            color: rgba(122, 12, 31, 0.03);
+            line-height: 1;
+            transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+            user-select: none;
+        }
+
+        .preparation-item:hover .preparation-content .bg-number {
+            color: rgba(122, 12, 31, 0.08);
+            transform: translateY(-8px) translateX(-4px);
+        }
+
+        .preparation-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            font-family: 'Montserrat', sans-serif;
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.25em;
+            text-transform: uppercase;
+            color: var(--tinto);
+            margin-bottom: 16px;
+        }
+
+        .preparation-eyebrow::after {
+            content: "";
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, var(--line) 0%, transparent 100%);
+            max-width: 60px;
+        }
+
+        .preparation-content h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 500;
+            color: var(--black);
+            margin-bottom: 16px;
+            line-height: 1.25;
+            position: relative;
+            display: inline-block;
+        }
+
+        .preparation-content h4::after {
+            content: "";
+            display: block;
+            width: 40px;
+            height: 2px;
+            background: var(--tinto);
+            margin-top: 16px;
+            transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .preparation-item:hover .preparation-content h4::after {
+            width: 80px;
+        }
+
+        .preparation-content p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            font-weight: 300;
+            line-height: 1.85;
+            letter-spacing: 0.01em;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* GALERÍA LUXURY */
+        .gallery-modal {
+            position: fixed; top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            background: #050505; z-index: 9999;
+            display: none; opacity: 0;
+            transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+        }
+        .gallery-modal.active { display: flex; }
+        .gallery-modal.fade-in { opacity: 1; }
+        .gallery-modal::before {
+            content: ""; position: absolute; inset: 0;
+            background:
+                radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.6) 100%),
+                radial-gradient(circle at 20% 30%, rgba(122, 12, 31, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(122, 12, 31, 0.06) 0%, transparent 50%);
+            pointer-events: none; z-index: 1;
+        }
+        .gallery-modal::after {
+            content: ""; position: absolute; top: 0; left: 0; right: 0; height: 1px;
+            background: linear-gradient(90deg, transparent 0%, rgba(158, 27, 47, 0.4) 50%, transparent 100%);
+            z-index: 2;
+        }
+        .gallery-container { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; z-index: 3; }
+        .gallery-header {
+            position: absolute; top: 0; left: 0; right: 0;
+            padding: 28px 50px;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 10;
+            background: linear-gradient(180deg, rgba(5,5,5,0.85) 0%, transparent 100%);
+            backdrop-filter: blur(2px);
+            pointer-events: none;
+        }
+        .gallery-header > * { pointer-events: auto; }
+        .gallery-header-left { display: flex; flex-direction: column; gap: 6px; }
+        .gallery-header .eyebrow { color: var(--tinto-light); margin-bottom: 0; font-size: 0.68rem; letter-spacing: 0.3em; }
+        .gallery-header .eyebrow::after { background-color: var(--tinto-light); width: 30px; margin-left: 14px; }
+        .gallery-header h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--white); font-weight: 400; font-style: italic; letter-spacing: 0.02em; }
+        .gallery-header h3 em { color: var(--tinto-light); font-style: italic; }
+        .gallery-close {
+            width: 52px; height: 52px;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: var(--white); font-size: 1.1rem; cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex; align-items: center; justify-content: center;
+            backdrop-filter: blur(10px); position: relative; overflow: hidden;
+        }
+        .gallery-close::before {
+            content: ""; position: absolute; inset: 0; background: var(--tinto);
+            transform: scale(0); transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); border-radius: 50%;
+        }
+        .gallery-close:hover::before { transform: scale(1.5); }
+        .gallery-close:hover { border-color: var(--tinto); transform: rotate(90deg); }
+        .gallery-close span { position: relative; z-index: 1; }
+        .gallery-stage { position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; padding: 110px 140px 160px; overflow: hidden; }
+        .gallery-slide {
+            position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+            opacity: 0; visibility: hidden; transform: scale(0.96);
+            transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+            padding: 110px 140px 160px;
+        }
+        .gallery-slide.active { opacity: 1; visibility: visible; transform: scale(1); }
+        .gallery-image-wrap { flex: 1 1 auto; width: 100%; min-height: 0; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; margin-bottom: 20px; }
+        .gallery-image-frame { position: relative; max-width: 100%; max-height: 100%; display: flex; align-items: center; justify-content: center; padding: 4px; transition: all 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+        .gallery-image-frame::before { content: ""; position: absolute; inset: 0; border: 1px solid rgba(158, 27, 47, 0.3); pointer-events: none; transition: all 0.6s ease; }
+        .gallery-image-frame::after { content: ""; position: absolute; inset: -6px; border: 1px solid rgba(255,255,255,0.04); pointer-events: none; }
+        .gallery-slide.active .gallery-image-frame::before { border-color: rgba(158, 27, 47, 0.5); }
+        .gallery-image-wrap img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 10px 30px rgba(0,0,0,0.5); }
+        .gallery-slide.active .gallery-image-wrap img { animation: imageReveal 1.2s cubic-bezier(0.22, 1, 0.36, 1); }
+        @keyframes imageReveal {
+            0% { opacity: 0; transform: scale(1.05); filter: blur(10px) brightness(0.6); }
+            60% { filter: blur(0) brightness(1); }
+            100% { opacity: 1; transform: scale(1); filter: blur(0) brightness(1); }
+        }
+        .gallery-caption { flex-shrink: 0; text-align: center; color: var(--white); display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 6px; position: relative; padding-top: 12px; min-height: 60px; }
+        .gallery-caption::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 40px; height: 1px; background: linear-gradient(90deg, transparent, var(--tinto-light), transparent); }
+        .gallery-caption .project-title { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 400; letter-spacing: 0.02em; opacity: 0; transform: translateY(12px); transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s; }
+        .gallery-caption .project-location { font-size: 0.7rem; letter-spacing: 0.35em; text-transform: uppercase; color: var(--tinto-light); font-weight: 500; opacity: 0; transform: translateY(8px); transition: all 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.35s; }
+        .gallery-slide.active .gallery-caption .project-title,
+        .gallery-slide.active .gallery-caption .project-location { opacity: 1; transform: translateY(0); }
+        .gallery-nav {
+            position: absolute; top: 50%; transform: translateY(-50%);
+            width: 56px; height: 56px;
+            background: rgba(10,10,10,0.5); border: 1px solid rgba(255,255,255,0.15);
+            color: var(--white); font-size: 1.6rem; cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+            display: flex; align-items: center; justify-content: center;
+            z-index: 5; backdrop-filter: blur(12px); overflow: hidden;
+        }
+        .gallery-nav::before { content: ""; position: absolute; inset: 0; background: var(--tinto); transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+        .gallery-nav:hover::before { transform: scaleX(1); }
+        .gallery-nav:hover { border-color: var(--tinto); transform: translateY(-50%) scale(1.05); }
+        .gallery-nav span { position: relative; z-index: 1; transition: transform 0.3s ease; }
+        .gallery-nav:hover span { transform: scale(1.2); }
+        .gallery-prev { left: 30px; }
+        .gallery-next { right: 30px; }
+        .gallery-footer {
+            position: absolute; bottom: 0; left: 0; right: 0;
+            background: linear-gradient(0deg, rgba(5,5,5,0.98) 0%, rgba(5,5,5,0.92) 70%, transparent 100%);
+            padding: 24px 50px; display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 5;
+        }
+        .gallery-progress { width: 100%; max-width: 600px; height: 1px; background: rgba(255,255,255,0.1); position: relative; overflow: hidden; }
+        .gallery-progress-bar { position: absolute; top: 0; left: 0; height: 100%; background: linear-gradient(90deg, var(--tinto-light), var(--tinto)); width: 0%; transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1); }
+        .gallery-counter-row { display: flex; align-items: center; gap: 20px; width: 100%; max-width: 600px; justify-content: space-between; }
+        .gallery-counter { font-family: 'Montserrat', sans-serif; font-size: 0.72rem; letter-spacing: 0.3em; color: rgba(255,255,255,0.6); text-transform: uppercase; display: flex; align-items: baseline; gap: 8px; }
+        .gallery-counter .current-num { font-family: 'Playfair Display', serif; font-size: 1.6rem; color: var(--white); font-weight: 400; line-height: 1; }
+        .gallery-counter .sep { color: var(--tinto-light); font-size: 0.9rem; margin: 0 2px; }
+        .gallery-counter .total-num { color: rgba(255,255,255,0.5); font-size: 0.9rem; }
+        .gallery-project-name { font-family: 'Playfair Display', serif; font-style: italic; font-size: 0.9rem; color: rgba(255,255,255,0.7); letter-spacing: 0.05em; }
+        .gallery-thumbs { display: flex; gap: 8px; overflow-x: auto; max-width: 100%; padding: 6px 4px; scrollbar-width: thin; scrollbar-color: var(--tinto) transparent; justify-content: center; }
+        .gallery-thumbs::-webkit-scrollbar { height: 3px; }
+        .gallery-thumbs::-webkit-scrollbar-track { background: transparent; }
+        .gallery-thumbs::-webkit-scrollbar-thumb { background: var(--tinto); }
+        .gallery-thumb { flex-shrink: 0; width: 80px; height: 54px; border: 1px solid rgba(255,255,255,0.1); cursor: pointer; opacity: 0.4; transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1); overflow: hidden; background: var(--charcoal); position: relative; }
+        .gallery-thumb::after { content: ""; position: absolute; inset: 0; border: 1px solid var(--tinto-light); opacity: 0; transition: opacity 0.3s ease; }
+        .gallery-thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
+        .gallery-thumb:hover { opacity: 0.9; transform: translateY(-2px); }
+        .gallery-thumb:hover img { transform: scale(1.1); }
+        .gallery-thumb.active { opacity: 1; border-color: var(--tinto-light); }
+        .gallery-thumb.active::after { opacity: 1; }
+        .gallery-autoplay-indicator { position: absolute; bottom: 16px; right: 30px; display: flex; align-items: center; gap: 8px; font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase; color: rgba(255,255,255,0.4); cursor: pointer; transition: color 0.3s ease; z-index: 6; background: none; border: none; font-family: 'Montserrat', sans-serif; }
+        .gallery-autoplay-indicator:hover { color: var(--tinto-light); }
+        .gallery-autoplay-indicator .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--tinto-light); animation: pulse 1.5s infinite; }
+        .gallery-autoplay-indicator.paused .dot { animation: none; background: rgba(255,255,255,0.3); }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
+
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            max-width: 1080px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .level-card { background: var(--white); border: 1px solid var(--line); text-align: center; display: flex; flex-direction: column; overflow: hidden; }
+        .level-card .level-image-wrap { width: 100%; height: 240px; background: var(--off-white); display: flex; align-items: center; justify-content: center; padding: 20px; border-bottom: 1px solid var(--line); }
+        .level-card .level-image-wrap img { max-width: 100%; max-height: 100%; object-fit: contain; width: auto; height: auto; }
+        .level-card .level-content { padding: 32px 28px; display: flex; flex-direction: column; flex: 1; }
+        .level-card h4 { font-size: 1.4rem; margin-bottom: 12px; }
+        .level-card p { color: var(--gray); font-size: 0.9rem; font-weight: 300; margin-bottom: 20px; text-align: left; line-height: 1.7; }
+        .level-card ul { text-align: left; display: inline-block; margin: 0 auto; width: 100%; }
+        .level-card ul li { padding: 8px 0; font-size: 0.88rem; color: var(--charcoal); border-bottom: 1px solid var(--line); }
+        .level-card ul li:last-child { border-bottom: none; }
+
+        .guarantee-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 32px;
+            max-width: 1080px;
+            margin: 0 auto;
+            width: 100%;
+        }
+        .guarantee-item { text-align: center; padding: 32px 20px; display: flex; flex-direction: column; align-items: center; }
+        .guarantee-item .icon { width: 64px; height: 64px; border: 1px solid var(--tinto); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 1.5rem; }
+        .guarantee-item h4 { font-size: 1.15rem; margin-bottom: 10px; }
+        .guarantee-item p { color: var(--gray); font-size: 0.88rem; font-weight: 300; text-align: center; line-height: 1.7; }
+
+        .contact-section { background: var(--tinto); color: var(--white); text-align: center; }
+        .contact-section .container { align-items: center; }
+        .contact-section h2 { color: var(--white); font-size: 2.6rem; margin-bottom: 16px; }
+        .contact-section p { color: rgba(255,255,255,0.85); font-weight: 300; margin-bottom: 40px; text-align: center; line-height: 1.8; max-width: 600px; }
+        .btn-white { background: var(--white); color: var(--tinto); }
+        .btn-white:hover { background: var(--black); color: var(--white); }
+        .contact-links { display: flex; flex-direction: column; gap: 14px; align-items: center; margin-top: 40px; width: auto; }
+        .contact-links a { font-size: 0.95rem; color: var(--white); }
+        .contact-links a:hover { color: var(--black); }
+        .promo-note { margin-top: 40px; font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: rgba(255,255,255,0.6); text-align: center; }
+
+        footer { background: var(--black); color: rgba(255,255,255,0.6); padding: 64px 0 28px; font-size: 0.85rem; font-weight: 300; }
+        footer .container { align-items: center; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-bottom: 40px; width: 100%; }
+        .footer-col { text-align: center; }
+        .footer-col h4 { color: var(--white); font-family: 'Montserrat', sans-serif; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 20px; }
+        .footer-col ul li { margin-bottom: 10px; }
+        .footer-col a:hover { color: var(--tinto-light); }
+        .footer-col p { text-align: center; line-height: 1.7; }
+        .footer-bottom { border-top: 1px solid rgba(255,255,255,0.1); padding-top: 24px; text-align: center; font-size: 0.78rem; width: 100%; }
+        .footer-bottom .brand-line { color: var(--tinto-light); letter-spacing: 0.2em; text-transform: uppercase; font-weight: 500; }
+
+        /* RESPONSIVE */
+        @media (max-width: 900px) {
+            .process-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 860px) {
+            nav ul { display: none; }
+            .mobile-menu-btn { display: block; }
+            .hero h1 { font-size: 2.4rem; }
+            .section { padding: 64px 0; }
+            .section-title { font-size: 1.8rem; }
+
+            .agreements-grid {
+                grid-template-columns: 1fr;
+                max-width: 540px;
+                gap: 36px;
+            }
+            .agreement-image-wrap { height: 260px; padding: 32px; }
+            .agreement-content { padding: 32px 28px; }
+            .agreement-item h4 { font-size: 1.45rem; }
+
+            .preparation-item {
+                grid-template-columns: 1fr;
+            }
+            .preparation-visual {
+                height: 240px;
+                padding: 32px;
+            }
+            .preparation-content {
+                padding: 36px 32px;
+            }
+            .preparation-content .bg-number {
+                font-size: 5rem;
+                right: 16px;
+                top: 16px;
+            }
+            .preparation-content h4 {
+                font-size: 1.5rem;
+            }
+
+            .gallery-header { padding: 18px 24px; }
+            .gallery-header h3 { font-size: 1rem; }
+            .gallery-close { width: 44px; height: 44px; font-size: 1rem; }
+            .gallery-stage { padding: 80px 20px 150px; }
+            .gallery-slide { padding: 80px 20px 150px; }
+            .gallery-nav { width: 44px; height: 44px; font-size: 1.3rem; }
+            .gallery-prev { left: 10px; }
+            .gallery-next { right: 10px; }
+            .gallery-caption .project-title { font-size: 1.3rem; }
+            .gallery-caption .project-location { font-size: 0.62rem; }
+            .gallery-footer { padding: 16px 24px 18px; }
+            .gallery-thumb { width: 64px; height: 44px; }
+            .btn-view-more { padding: 16px 32px; font-size: 0.72rem; }
+            .gallery-autoplay-indicator { bottom: 12px; right: 20px; }
+
+            .testimonials-grid { grid-template-columns: 1fr; max-width: 500px; }
+            .level-card .level-image-wrap { height: 200px; }
+        }
+
+        @media (max-width: 760px) {
+            .meeting-item { grid-template-columns: 1fr; }
+            .meeting-image-wrap { border-right: none; border-bottom: 1px solid var(--line); min-height: 240px; }
+            .meeting-content { padding: 32px 28px; }
+        }
+
+        @media (max-width: 600px) {
+            .process-grid { grid-template-columns: 1fr; }
+
+            .gallery-header { padding: 14px 16px; }
+            .gallery-header h3 { font-size: 0.85rem; }
+            .gallery-header .eyebrow { font-size: 0.6rem; }
+            .gallery-close { width: 38px; height: 38px; font-size: 0.95rem; }
+            .gallery-stage { padding: 70px 10px 140px; }
+            .gallery-slide { padding: 70px 10px 140px; }
+            .gallery-nav { width: 38px; height: 38px; font-size: 1.1rem; }
+            .gallery-prev { left: 5px; }
+            .gallery-next { right: 5px; }
+            .gallery-caption .project-title { font-size: 1.1rem; }
+            .gallery-caption .project-location { font-size: 0.58rem; letter-spacing: 0.2em; }
+            .gallery-thumb { width: 54px; height: 38px; }
+            .gallery-thumbs { gap: 5px; }
+            .gallery-counter .current-num { font-size: 1.3rem; }
+            .gallery-project-name { font-size: 0.75rem; }
+            .gallery-counter-row { gap: 10px; }
+
+            .section-title { font-size: 1.6rem; }
+            .section-subtitle { font-size: 0.95rem; }
+            .hero h1 { font-size: 2rem; }
+            .hero p { font-size: 1rem; }
+            .contact-section h2 { font-size: 2rem; }
+
+            .levels-grid,
+            .guarantee-grid { grid-template-columns: 1fr; max-width: 400px; }
+
+            .footer-grid { grid-template-columns: 1fr; max-width: 400px; }
+            .level-card .level-image-wrap { height: 180px; }
+        }
+
+        body.gallery-open { overflow: hidden; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo-mark">
+                <span class="tinto">D</span>OS<br>
+                <span style="display:block;">UN<span class="tinto">O</span></span>
+                <span class="bar"></span>
+                <span class="sub">CONSTRUCTORA</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#casas">Casas reales</a></li>
+                    <li><a href="#proceso">Proceso</a></li>
+                    <li><a href="#niveles">Niveles de obra</a></li>
+                    <li><a href="#acuerdos">Acuerdos</a></li>
+                    <li><a href="#contacto" class="btn btn-tinto">Agendar reunión</a></li>
+                </ul>
+            </nav>
+            <button class="mobile-menu-btn">☰</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <span class="eyebrow">Diseño + Construcción</span>
+            <h1>La casa que imaginas.<br><em>La tranquilidad de construirla bien.</em></h1>
+            <p>Residencias llave en mano en Zapopan, Guadalajara, Tlaquepaque y Tlajomulco. Precio cerrado, lista de incluidos y acuerdos claros por escrito. De tu idea a tus llaves, sin sorpresas.</p>
+            <div class="hero-buttons">
+                <a href="#contacto" class="btn btn-tinto">Agenda tu reunión</a>
+                <a href="#casas" class="btn btn-outline-light">Ver casas entregadas</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="casas" class="section">
+        <div class="container text-center">
+            <span class="eyebrow">01 · Resultados</span>
+            <h2 class="section-title">Resultados que puedes conocer</h2>
+            <p class="section-subtitle">Una decisión importante merece evidencia, no solo promesas. Estas son casas reales que construimos y entregamos. Puedes visitarlas, hablar con sus dueños y verificar cada detalle. Tu tranquilidad se construye con información verificable.</p>
+
+            <div class="testimonials-grid">
+                <article class="testimonial-card">
+                    <div class="testimonial-img-wrap">
+                        <img src="https://i.postimg.cc/G3N5NsM1/casa-luca.webp" alt="Casa Luca - Render entregado en Zapopan" class="testimonial-img">
+                    </div>
+                    <div class="testimonial-content" style="text-align:left;">
+                        <p class="testimonial-location">Render entregado · Zapopan</p>
+                        <h3>Casa Luca</h3>
+                        <p class="testimonial-quote">"Nos entregaron un render fotorrealista de nuestra casa de 160 m². La calidad del trabajo superó nuestras expectativas. Muy profesionales y cumplieron los tiempos acordados."</p>
+                        <p class="testimonial-author">— Familia Rodríguez</p>
+                    </div>
+                </article>
+
+                <article class="testimonial-card">
+                    <div class="testimonial-img-wrap">
+                        <img src="https://i.postimg.cc/kGkYtkVP/casa-sofia.webp" alt="Casa Sofía entregada en Tlajomulco" class="testimonial-img">
+                    </div>
+                    <div class="testimonial-content" style="text-align:left;">
+                        <p class="testimonial-location">Casa entregada · Tlajomulco</p>
+                        <h3>Casa Sofía</h3>
+                        <p class="testimonial-quote">"Me gustó que todo estaba por escrito. No hubo sorpresas ni costos ocultos. Cuando quisimos agregar la alberca, nos dieron el precio antes de empezar. Totalmente recomendados."</p>
+                        <p class="testimonial-author">— Carlos Méndez</p>
+                    </div>
+                </article>
+            </div>
+
+            <div class="view-more-wrap">
+                <button class="btn-view-more" id="btnOpenGallery">
+                    <span>Ver más proyectos</span>
+                    <span class="arrow">→</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="proceso" class="section section-alt">
+        <div class="container">
+            <div class="text-center">
+                <span class="eyebrow">02 · Proceso</span>
+                <h2 class="section-title">El proceso, paso a paso</h2>
+                <p class="section-subtitle">De tu idea a las llaves. Sin adivinar qué sigue. Seis etapas claras. En cada una sabes qué pasa, cuánto cuesta y cuánto tarda. Así evitamos malentendidos y tú tienes el control total.</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="process-step">
+                    <div class="step-icon"><img src="https://i.postimg.cc/9F394KRt/1.png" alt="Paso 1: Nos cuentas tu idea"></div>
+                    <div class="num">01</div>
+                    <h4>Nos cuentas tu idea</h4>
+                    <p>Reunión inicial para entender tu visión, tu terreno, tu presupuesto y tus tiempos. Sin compromiso.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon"><img src="https://i.postimg.cc/7YvzCdGn/2.png" alt="Paso 2: Definimos el alcance"></div>
+                    <div class="num">02</div>
+                    <h4>Definimos el alcance</h4>
+                    <p>Estudio de tu terreno, propuesta arquitectónica y cálculo de costos.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon"><img src="https://i.postimg.cc/gk9hwQXv/3.png" alt="Paso 3: Propuesta de obra"></div>
+                    <div class="num">03</div>
+                    <h4>Propuesta de obra</h4>
+                    <p>Te entregamos un documento con precio cerrado, lista de incluidos, tabla de extras y tiempos de entrega.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon"><img src="https://i.postimg.cc/c4q3K2gf/4.png" alt="Paso 4: Firma de contrato"></div>
+                    <div class="num">04</div>
+                    <h4>Firma de contrato</h4>
+                    <p>Acuerdos claros por escrito: alcance, pagos, tiempos, garantía y responsabilidades. Todo transparente.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon"><img src="https://i.postimg.cc/wTKNtZyL/5.png" alt="Paso 5: Construimos y reportamos"></div>
+                    <div class="num">05</div>
+                    <h4>Construimos y reportamos</h4>
+                    <p>Ejecutamos la obra con supervisión constante. Te enviamos reportes mensuales con fotos y avance.</p>
+                </div>
+                <div class="process-step">
+                    <div class="step-icon"><img src="https://i.postimg.cc/HW85kdx6/6.png" alt="Paso 6: Revisamos y entregamos"></div>
+                    <div class="num">06</div>
+                    <h4>Revisamos y entregamos</h4>
+                    <p>Recorrido final contigo, lista de pendientes y entrega de llaves. Garantía de 12 meses por vicios ocultos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="niveles" class="section">
+        <div class="container">
+            <div class="text-center">
+                <span class="eyebrow">03 · Niveles de obra</span>
+                <h2 class="section-title">Qué incluye tu inversión</h2>
+                <p class="section-subtitle">No todas las obras incluyen lo mismo. Te mostramos los tres niveles de acabado para que elijas el que se ajuste a tu presupuesto y expectativas. Antes de cotizar, revisamos tu terreno juntos.</p>
+            </div>
+
+            <div class="levels-grid">
+                <div class="level-card">
+                    <div class="level-image-wrap"><img src="https://i.postimg.cc/63kkhNFB/3-obra-negra.png" alt="Obra Negra"></div>
+                    <div class="level-content">
+                        <h4>Obra Negra</h4>
+                        <p>Estructura y envolvente. Ideal si quieres terminar los acabados tú mismo o en etapas.</p>
+                        <ul><li>Cimentación y estructura</li><li>Muros y losas</li><li>Instalaciones básicas</li><li>Sin acabados visibles</li></ul>
+                    </div>
+                </div>
+                <div class="level-card">
+                    <div class="level-image-wrap"><img src="https://i.postimg.cc/XJRRg0t4/2-obra-gris.png" alt="Obra Gris"></div>
+                    <div class="level-content">
+                        <h4>Obra Gris</h4>
+                        <p>Estructura + instalaciones + aplanados. Listo para que elijas tus acabados finales.</p>
+                        <ul><li>Todo lo de obra negra</li><li>Aplanados en muros</li><li>Instalaciones completas</li><li>Pisos en crudo</li></ul>
+                    </div>
+                </div>
+                <div class="level-card" style="border-color: var(--tinto);">
+                    <div class="level-image-wrap"><img src="https://i.postimg.cc/76FFNyjx/1-llave-en-mano.png" alt="Llave en Mano"></div>
+                    <div class="level-content">
+                        <h4>Llave en Mano</h4>
+                        <p>Casa lista para habitar. Solo mueve tus muebles y comienza a vivir.</p>
+                        <ul><li>Todo lo de obra gris</li><li>Acabados completos</li><li>Cocina y closets instalados</li><li>Jardinería básica</li></ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="acuerdos" class="section section-alt">
+        <div class="container">
+            <div class="text-center">
+                <span class="eyebrow">04 · Acuerdos claros</span>
+                <h2 class="section-title">Tu tranquilidad se construye con información verificable</h2>
+                <p class="section-subtitle">Responsabilidades claras, definidas por escrito. Cuatro principios inquebrantables que rigen cada proyecto que construimos.</p>
+            </div>
+
+            <div class="agreements-grid">
+                <div class="agreement-item">
+                    <div class="agreement-image-wrap">
+                        <img src="https://i.postimg.cc/HxShS8n6/01-Presupuesto-entendible.png" alt="Presupuesto entendible y sin sorpresas">
+                    </div>
+                    <div class="agreement-content">
+                        <div class="number">01 · Presupuesto</div>
+                        <h4>Entendible y sin sorpresas</h4>
+                        <p>Recibes un documento con precio cerrado, lista exacta de incluidos y tabla de extras. Sin letra chiquita, sin conceptos ocultos. Sabes exactamente cuánto pagas desde el día uno.</p>
+                    </div>
+                </div>
+
+                <div class="agreement-item">
+                    <div class="agreement-image-wrap">
+                        <img src="https://i.postimg.cc/9Mxnxw0b/02-Cambios-autorizados.png" alt="Cambios autorizados por escrito">
+                    </div>
+                    <div class="agreement-content">
+                        <div class="number">02 · Cambios</div>
+                        <h4>Autorizados por escrito</h4>
+                        <p>Cualquier modificación durante la obra se documenta en una "Orden de Cambio" con costo y tiempo adicional. Nada se ejecuta sin tu firma. Las conversaciones verbales no tienen validez contractual.</p>
+                    </div>
+                </div>
+
+                <div class="agreement-item">
+                    <div class="agreement-image-wrap">
+                        <img src="https://i.postimg.cc/DZCMC405/03-Seguimiento-y-responsables.png" alt="Seguimiento y responsables definidos">
+                    </div>
+                    <div class="agreement-content">
+                        <div class="number">03 · Seguimiento</div>
+                        <h4>Responsables definidos</h4>
+                        <p>Arquitecto asignado, supervisor de obra y gerente de proyecto. Reportes mensuales con fotos. Un responsable claro para cada etapa. Nunca quedas sin respuesta.</p>
+                    </div>
+                </div>
+
+                <div class="agreement-item">
+                    <div class="agreement-image-wrap">
+                        <img src="https://i.postimg.cc/gJMTMLjM/04-Contrato-y-entrega.png" alt="Contrato, garantía y entrega formal">
+                    </div>
+                    <div class="agreement-content">
+                        <div class="number">04 · Contrato</div>
+                        <h4>Garantía y entrega formal</h4>
+                        <p>Contrato firmado con alcance, tiempos, pagos y garantía de 12 meses por vicios ocultos. Entrega formal con recorrido final y lista de pendientes. Tu inversión, nuestro compromiso.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="text-center">
+                <span class="eyebrow">05 · Más que materiales</span>
+                <h2 class="section-title">Lo que realmente construimos</h2>
+                <p class="section-subtitle">Detrás de cada casa hay un sistema que protege tu inversión y garantiza la calidad. Esto es lo que incluye trabajar con DOS UNO.</p>
+            </div>
+
+            <div class="guarantee-grid">
+                <div class="guarantee-item"><div class="icon">👷</div><h4>Personal e IMSS</h4><p>Todo nuestro personal está dado de alta. Sin riesgos laborales para ti.</p></div>
+                <div class="guarantee-item"><div class="icon">🛡️</div><h4>Seguridad en obra</h4><p>Protocolos de seguridad, seguros y cumplimiento normativo en cada proyecto.</p></div>
+                <div class="guarantee-item"><div class="icon">📐</div><h4>Ingenierías y permisos</h4><p>Cálculo estructural, licencias de construcción y trámites municipales incluidos.</p></div>
+                <div class="guarantee-item"><div class="icon">📊</div><h4>Control del presupuesto</h4><p>Precio alzado garantizado en contrato. Cualquier extra se autoriza por escrito.</p></div>
+                <div class="guarantee-item"><div class="icon">🔍</div><h4>Supervisión y calidad</h4><p>Supervisor dedicado, reportes mensuales y garantía de 12 meses por vicios ocultos.</p></div>
+                <div class="guarantee-item"><div class="icon">📝</div><h4>Responsabilidades claras</h4><p>Todo definido por escrito. Sin ambigüedades, sin sorpresas, sin malentendidos.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 06 · PRIMERA REUNIÓN (DISEÑO LUXURY INTERACTIVO MEJORADO) -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="text-center">
+                <span class="eyebrow">06 · Primera reunión</span>
+                <h2 class="section-title">Para tu primera reunión</h2>
+                <p class="section-subtitle">Tu casa merece más que una cotización. Prepárate para una decisión informada. No necesitas tener todo listo, pero si traes estos elementos, tu reunión será más productiva y tu cotización más precisa.</p>
+            </div>
+
+            <div class="preparation-grid">
+                <div class="preparation-item">
+                    <div class="preparation-visual">
+                        <img src="https://i.postimg.cc/VNk6MjcQ/DOSUNO-Preparacion-01-Tu-Terreno.png" alt="Tu terreno">
+                    </div>
+                    <div class="preparation-content">
+                        <span class="bg-number">01</span>
+                        <div class="preparation-eyebrow"><span>01 · Terreno</span></div>
+                        <h4>Tu terreno</h4>
+                        <p>Escritura, medidas, ubicación y fotos. Si aún no lo tienes, te ayudamos a evaluar las mejores opciones disponibles en la zona.</p>
+                    </div>
+                </div>
+
+                <div class="preparation-item">
+                    <div class="preparation-visual">
+                        <img src="https://i.postimg.cc/43xdtzTR/DOSUNO-Preparacion-02-Planos-Y-Estudios.png" alt="Planos y estudios">
+                    </div>
+                    <div class="preparation-content">
+                        <span class="bg-number">02</span>
+                        <div class="preparation-eyebrow"><span>02 · Planos</span></div>
+                        <h4>Planos y estudios</h4>
+                        <p>Si ya cuentas con proyecto arquitectónico, topografía o estudio de suelos, tráelos. Nos ahorra tiempo y nos permite afinar la propuesta.</p>
+                    </div>
+                </div>
+
+                <div class="preparation-item">
+                    <div class="preparation-visual">
+                        <img src="https://i.postimg.cc/mgwktmKr/DOSUNO-Preparacion-03-La-Casa-Que-Imaginas.png" alt="La casa que imaginas">
+                    </div>
+                    <div class="preparation-content">
+                        <span class="bg-number">03</span>
+                        <div class="preparation-eyebrow"><span>03 · Visión</span></div>
+                        <h4>La casa que imaginas</h4>
+                        <p>Referencias, fotos, ideas o un Pinterest. No necesita ser perfecto, solo necesitamos entender tu estilo de vida y tu visión.</p>
+                    </div>
+                </div>
+
+                <div class="preparation-item">
+                    <div class="preparation-visual">
+                        <img src="https://i.postimg.cc/W413rMPv/DOSUNO-Preparacion-04-Inversion-Y-Fechas.png" alt="Inversión y fechas">
+                    </div>
+                    <div class="preparation-content">
+                        <span class="bg-number">04</span>
+                        <div class="preparation-eyebrow"><span>04 · Inversión</span></div>
+                        <h4>Inversión y fechas</h4>
+                        <p>Presupuesto aproximado y cuándo te gustaría empezar. Así alineamos expectativas y diseñamos una ruta financiera a tu medida.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="section contact-section">
+        <div class="container">
+            <h2>¿Estás listo para la casa de tus sueños?</h2>
+            <p>Agenda tu reunión inicial. Sin compromiso. Con información clara para que tomes la mejor decisión.</p>
+            <a href="https://wa.me/523327085956" class="btn btn-white">WhatsApp: 33 2708 5956</a>
+            <div class="contact-links">
+                <a href="mailto:gerencia@dosunoarq.com">✉️ gerencia@dosunoarq.com</a>
+                <a href="#">📍 Av. Federalistas 2055, La Cima, 45134 Zapopan, Jal.</a>
+            </div>
+            <p class="promo-note">Promoción válida hasta el 30 de noviembre 2026</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>DOS UNO Constructora</h4>
+                    <p>Diseño + Construcción. Construimos residencias llave en mano en Zapopan, Guadalajara, Tlaquepaque y Tlajomulco. Precio cerrado, acuerdos claros, garantía de 12 meses.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navegación</h4>
+                    <ul>
+                        <li><a href="#casas">Casas reales</a></li>
+                        <li><a href="#proceso">Proceso</a></li>
+                        <li><a href="#niveles">Niveles de obra</a></li>
+                        <li><a href="#acuerdos">Acuerdos claros</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li><a href="https://wa.me/523327085956">📱 33 2708 5956</a></li>
+                        <li><a href="mailto:gerencia@dosunoarq.com">✉️ gerencia@dosunoarq.com</a></li>
+                        <li><a href="#">🌐 dosunoarquitectura.mx</a></li>
+                        <li><a href="#">📍 Av. Federalistas 2055, La Cima, Zapopan</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p class="brand-line">◆ DOS UNO Constructora · Tu inversión, nuestro compromiso ◆</p>
+                <p style="margin-top: 8px;">Vigencia de precios: 30 de noviembre 2026 · Precio no incluye terreno</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- GALERÍA LUXURY -->
+    <div class="gallery-modal" id="galleryModal" role="dialog" aria-modal="true" aria-label="Galería de proyectos">
+        <div class="gallery-container">
+            <div class="gallery-header">
+                <div class="gallery-header-left">
+                    <span class="eyebrow">Portafolio DOS UNO</span>
+                    <h3>Nuestras <em>grandes obras</em></h3>
+                </div>
+                <button class="gallery-close" id="galleryClose" aria-label="Cerrar galería">
+                    <span>✕</span>
+                </button>
+            </div>
+
+            <div class="gallery-stage" id="galleryStage"></div>
+
+            <button class="gallery-nav gallery-prev" id="galleryPrev" aria-label="Anterior"><span>‹</span></button>
+            <button class="gallery-nav gallery-next" id="galleryNext" aria-label="Siguiente"><span>›</span></button>
+
+            <button class="gallery-autoplay-indicator" id="autoplayBtn" aria-label="Pausar autoplay">
+                <span class="dot"></span>
+                <span class="label">Auto</span>
+            </button>
+
+            <div class="gallery-footer">
+                <div class="gallery-progress"><div class="gallery-progress-bar" id="galleryProgress"></div></div>
+                <div class="gallery-counter-row">
+                    <div class="gallery-counter">
+                        <span class="current-num" id="galleryCurrent">01</span>
+                        <span class="sep">/</span>
+                        <span class="total-num" id="galleryTotal">12</span>
+                    </div>
+                    <div class="gallery-project-name" id="galleryProjectName">Casa Sofía · Alcázar</div>
+                </div>
+                <div class="gallery-thumbs" id="galleryThumbs"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const projects = [
+            { title: "Casa Sofía", location: "Residencia Llave en Mano · Alcázar", image: "https://i.postimg.cc/j2JDDF53/1-CASA-SOFIA-ALCAZAR-RESIDENCIA-LLAVE-EN-MANO.png" },
+            { title: "Chichén Itzá", location: "En Proceso · Residencia Llave en Mano", image: "https://i.postimg.cc/8sQjMmfG/10-CHICHENITZA-EN-PROCESO-RESIDENCIA-LLAVE-EN-MANO.png" },
+            { title: "Ramos Millán", location: "En Proceso · Residencia Llave en Mano", image: "https://i.postimg.cc/Rq5NKLJ9/11-RAMOS-MILLAN-EN-PROCESO-RESIDENCIA-LLAVE-EN-MANO.png" },
+            { title: "Andanza", location: "En Proceso · Desarrollo Vertical", image: "https://i.postimg.cc/YjKhYzLp/12-ANDANZA-EN-PROCESO-DESARROLLO-VERTICAL.png" },
+            { title: "Origen A", location: "Residencia Llave en Mano", image: "https://i.postimg.cc/sxZMMNXn/2-ORIGEN-A-RESIDENCIA-LLAVE-EN-MANO.png" },
+            { title: "Puerta del Valle", location: "Residencia Llave en Mano", image: "https://i.postimg.cc/rstDDPmQ/3-PUERTA-DEL-VALLE-RESIDENCIA-LLAVE-EN-MANO.png" },
+            { title: "Origen B", location: "Residencia Llave en Mano", image: "https://i.postimg.cc/d3Thhx1H/4-ORIGEN-B-RESIDENCIA-LLAVE-EN-MANO.png" },
+            { title: "Casa Vega", location: "Residencia Llave en Mano · Guadalajara", image: "https://i.postimg.cc/WtLhgwFX/5-CASA-VEGA-GUADALAJARA-RESIDENCIA-LLAVE-EN-MANO.png" },
+            { title: "Ocampo", location: "Restauración de Fachada", image: "https://i.postimg.cc/G9wHGx87/6-OCAMPO-RESTAURACION-DE-FACHADA.png" },
+            { title: "Loft Providencia", location: "Remodelación · Río Seco", image: "https://i.postimg.cc/9z5rZYRn/7-LOFT-P-RIOS-SECO-REMODELACION.png" },
+            { title: "Origen B · II", location: "Residencia Llave en Mano", image: "https://i.postimg.cc/6TJynf2P/8-ORIGEN-B-RESIDENCIA-LLAVE-EN-MANO.png" },
+            { title: "Alva", location: "En Proceso · Obra Gris", image: "https://i.postimg.cc/rzXKxNRk/9-ALVA-EN-PROCESO-OBRA-GRIS.png" }
+        ];
+
+        const modal = document.getElementById('galleryModal');
+        const stage = document.getElementById('galleryStage');
+        const thumbsContainer = document.getElementById('galleryThumbs');
+        const currentEl = document.getElementById('galleryCurrent');
+        const totalEl = document.getElementById('galleryTotal');
+        const projectNameEl = document.getElementById('galleryProjectName');
+        const progressBar = document.getElementById('galleryProgress');
+        const btnOpen = document.getElementById('btnOpenGallery');
+        const btnClose = document.getElementById('galleryClose');
+        const btnPrev = document.getElementById('galleryPrev');
+        const btnNext = document.getElementById('galleryNext');
+        const autoplayBtn = document.getElementById('autoplayBtn');
+
+        let currentIndex = 0;
+        let autoplayInterval = null;
+        let isAutoplay = true;
+        const AUTOPLAY_DELAY = 5000;
+        const pad = (n) => String(n).padStart(2, '0');
+
+        function buildGallery() {
+            totalEl.textContent = pad(projects.length);
+            projects.forEach((project, idx) => {
+                const slide = document.createElement('div');
+                slide.className = 'gallery-slide' + (idx === 0 ? ' active' : '');
+                slide.innerHTML = `
+                    <div class="gallery-image-wrap">
+                        <div class="gallery-image-frame">
+                            <img src="${project.image}" alt="${project.title} — ${project.location}" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="gallery-caption">
+                        <div class="project-title">${project.title}</div>
+                        <div class="project-location">${project.location}</div>
+                    </div>
+                `;
+                stage.appendChild(slide);
+
+                const thumb = document.createElement('button');
+                thumb.className = 'gallery-thumb' + (idx === 0 ? ' active' : '');
+                thumb.setAttribute('aria-label', `Ver ${project.title}`);
+                thumb.innerHTML = `<img src="${project.image}" alt="">`;
+                thumb.addEventListener('click', () => goTo(idx));
+                thumbsContainer.appendChild(thumb);
+            });
+            updateProgress();
+            projectNameEl.textContent = projects[0].title + ' · ' + projects[0].location.split('·')[0].trim();
+        }
+
+        function updateProgress() {
+            const percent = ((currentIndex + 1) / projects.length) * 100;
+            progressBar.style.width = percent + '%';
+        }
+
+        function goTo(index) {
+            if (index === currentIndex) return;
+            if (index < 0) index = projects.length - 1;
+            if (index >= projects.length) index = 0;
+            currentIndex = index;
+            const slides = document.querySelectorAll('.gallery-slide');
+            slides.forEach((s, i) => { s.classList.remove('active'); if (i === currentIndex) s.classList.add('active'); });
+            document.querySelectorAll('.gallery-thumb').forEach((t, i) => { t.classList.toggle('active', i === currentIndex); });
+            const activeThumb = thumbsContainer.children[currentIndex];
+            if (activeThumb) activeThumb.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            currentEl.textContent = pad(currentIndex + 1);
+            projectNameEl.textContent = projects[currentIndex].title + ' · ' + projects[currentIndex].location.split('·')[0].trim();
+            updateProgress();
+            if (isAutoplay) { clearInterval(autoplayInterval); autoplayInterval = setInterval(nextSlide, AUTOPLAY_DELAY); }
+        }
+
+        function nextSlide() { goTo(currentIndex + 1); }
+        function prevSlide() { goTo(currentIndex - 1); }
+        function startAutoplay() { isAutoplay = true; autoplayBtn.classList.remove('paused'); autoplayBtn.querySelector('.label').textContent = 'Auto'; autoplayInterval = setInterval(nextSlide, AUTOPLAY_DELAY); }
+        function stopAutoplay() { isAutoplay = false; autoplayBtn.classList.add('paused'); autoplayBtn.querySelector('.label').textContent = 'Pausa'; clearInterval(autoplayInterval); }
+        function toggleAutoplay() { if (isAutoplay) stopAutoplay(); else startAutoplay(); }
+
+        function openGallery() {
+            modal.classList.add('active');
+            document.body.classList.add('gallery-open');
+            goTo(0);
+            requestAnimationFrame(() => modal.classList.add('fade-in'));
+            if (isAutoplay) autoplayInterval = setInterval(nextSlide, AUTOPLAY_DELAY);
+        }
+        function closeGallery() {
+            modal.classList.remove('fade-in');
+            clearInterval(autoplayInterval);
+            setTimeout(() => { modal.classList.remove('active'); document.body.classList.remove('gallery-open'); }, 400);
+        }
+
+        btnOpen.addEventListener('click', openGallery);
+        btnClose.addEventListener('click', closeGallery);
+        btnPrev.addEventListener('click', prevSlide);
+        btnNext.addEventListener('click', nextSlide);
+        autoplayBtn.addEventListener('click', toggleAutoplay);
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal || e.target.classList.contains('gallery-container') || e.target.classList.contains('gallery-stage')) closeGallery();
+        });
+        document.addEventListener('keydown', (e) => {
+            if (!modal.classList.contains('active')) return;
+            if (e.key === 'Escape') closeGallery();
+            if (e.key === 'ArrowLeft') prevSlide();
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === ' ') { e.preventDefault(); toggleAutoplay(); }
+        });
+
+        let touchStartX = 0;
+        stage.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+        stage.addEventListener('touchend', (e) => {
+            const diff = touchStartX - e.changedTouches[0].screenX;
+            if (Math.abs(diff) > 50) { if (diff > 0) nextSlide(); else prevSlide(); }
+        }, { passive: true });
+
+        function preloadImages() { projects.forEach(p => { const img = new Image(); img.src = p.image; }); }
+        buildGallery();
+        preloadImages();
+    </script>
+
+</body>
+</html>
